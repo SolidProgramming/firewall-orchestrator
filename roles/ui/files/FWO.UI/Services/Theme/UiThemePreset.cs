@@ -148,7 +148,118 @@ namespace FWO.Ui.Services.Theme
             ["fwo-dark"] = "#64748b"
         });
 
-        private static readonly ImmutableArray<UiThemePreset> kAll = [kFwo, kGraphit, kPetrol, kViolett, kNacht, kOminous];
+        private static readonly FrozenDictionary<string, string> kDarkStates = new Dictionary<string, string>
+        {
+            ["fwo-text"] = "#f8fafc",
+            ["fwo-success"] = "#22c55e",
+            ["fwo-warning"] = "#f59e0b",
+            ["fwo-danger"] = "#ef4444",
+            ["fwo-info"] = "#38bdf8",
+            ["fwo-dark"] = "#64748b"
+        }.ToFrozenDictionary();
+
+        private static readonly UiThemePreset kPurpleLux = Light("purplelux", new()
+        {
+            ["fwo-brand"] = "#7f39da",
+            ["fwo-nav"] = "#bbc1ce",
+            ["fwo-heading"] = "#4c5068",
+            ["fwo-page-bg"] = "#eff1f5",
+            ["fwo-table-head-bg"] = "#e4d2e3",
+            ["fwo-surface"] = "#ffffff",
+            ["fwo-border"] = "#dcdfe6",
+            ["fwo-input-border"] = "#c6cad6",
+            ["fwo-text"] = "#1f2233",
+            ["fwo-text-muted"] = "#565a70",
+            ["fwo-light"] = "#f5f6f9",
+            ["fwo-table-line"] = "#e6e8ee"
+        });
+
+        private static readonly UiThemePreset kSuperfluous = Dark("superfluous", new()
+        {
+            ["fwo-brand"] = "#43aa8b",
+            ["fwo-nav"] = "#14213d",
+            ["fwo-nav-border"] = "#3d5080",
+            ["fwo-heading"] = "#fe5f55",
+            ["fwo-page-bg"] = "#14213d",
+            ["fwo-table-head-bg"] = "#037171",
+            ["fwo-surface"] = "#1b2a4a",
+            ["fwo-border"] = "#2c3d62",
+            ["fwo-input-border"] = "#3d5080",
+            ["fwo-text-muted"] = "#a3b1c9",
+            ["fwo-light"] = "#22325a",
+            ["fwo-table-line"] = "#263659"
+        });
+
+        private static readonly UiThemePreset kRoseBerry = Dark("roseberry", new()
+        {
+            ["fwo-brand"] = "#b97e92",
+            ["fwo-nav"] = "#2b0713",
+            ["fwo-nav-border"] = "#5c2236",
+            ["fwo-heading"] = "#f28078",
+            ["fwo-page-bg"] = "#2b0713",
+            ["fwo-table-head-bg"] = "#450a1f",
+            ["fwo-surface"] = "#3a0f1e",
+            ["fwo-border"] = "#4d1a2c",
+            ["fwo-input-border"] = "#5c2236",
+            ["fwo-text-muted"] = "#c9a7b3",
+            ["fwo-light"] = "#451626",
+            ["fwo-table-line"] = "#451626"
+        });
+
+        private static readonly UiThemePreset kVisciousGarden = Dark("visciousgarden", new()
+        {
+            ["fwo-brand"] = "#59a5d8",
+            ["fwo-nav"] = "#253454",
+            ["fwo-nav-border"] = "#41557f",
+            ["fwo-heading"] = "#e1753b",
+            ["fwo-page-bg"] = "#253454",
+            ["fwo-table-head-bg"] = "#8b1e3f",
+            ["fwo-surface"] = "#1d2944",
+            ["fwo-border"] = "#34456b",
+            ["fwo-input-border"] = "#41557f",
+            ["fwo-text-muted"] = "#a9b6cc",
+            ["fwo-light"] = "#2c3c5f",
+            ["fwo-table-line"] = "#2c3c5f",
+            ["fwo-dark"] = "#8291a8"
+        });
+
+        private static readonly UiThemePreset kBurbonBerry = Dark("burbonberry", new()
+        {
+            ["fwo-brand"] = "#b97e92",
+            ["fwo-nav"] = "#2c0210",
+            ["fwo-nav-border"] = "#5c2236",
+            ["fwo-heading"] = "#fff8f0",
+            ["fwo-page-bg"] = "#3a0819",
+            ["fwo-table-head-bg"] = "#1b2335",
+            ["fwo-surface"] = "#2e0714",
+            ["fwo-border"] = "#5a1a30",
+            ["fwo-input-border"] = "#6b2a40",
+            ["fwo-text-muted"] = "#c9a7b3",
+            ["fwo-light"] = "#4d1328",
+            ["fwo-table-line"] = "#4d1328"
+        });
+
+        private static readonly UiThemePreset kContemplatedEve = Dark("contemplatedeve", new()
+        {
+            ["fwo-brand"] = "#d363b9",
+            ["fwo-nav"] = "#2c0210",
+            ["fwo-nav-border"] = "#5c2236",
+            ["fwo-heading"] = "#fff8f0",
+            ["fwo-page-bg"] = "#3a0819",
+            ["fwo-table-head-bg"] = "#324a5f",
+            ["fwo-surface"] = "#2e0714",
+            ["fwo-border"] = "#5a1a30",
+            ["fwo-input-border"] = "#6b2a40",
+            ["fwo-text-muted"] = "#c9a7b3",
+            ["fwo-light"] = "#4d1328",
+            ["fwo-table-line"] = "#4d1328"
+        });
+
+        private static readonly ImmutableArray<UiThemePreset> kAll =
+        [
+            kFwo, kGraphit, kPetrol, kViolett, kPurpleLux, kNacht, kOminous,
+            kSuperfluous, kRoseBerry, kVisciousGarden, kBurbonBerry, kContemplatedEve
+        ];
 
         private static readonly FrozenDictionary<UiThemeColorSlot, string> kSlotVariables = new Dictionary<UiThemeColorSlot, string>
         {
@@ -212,6 +323,19 @@ namespace FWO.Ui.Services.Theme
                 colors[name] = value;
             }
             return new UiThemePreset(key, false, kLightText, kLightTableHeadText, colors);
+        }
+
+        /// <summary>
+        /// Creates a dark theme; the text and state colours not set in <paramref name="colors"/> are taken from the
+        /// shared dark defaults.
+        /// </summary>
+        private static UiThemePreset Dark(string key, Dictionary<string, string> colors)
+        {
+            foreach ((string name, string value) in kDarkStates)
+            {
+                colors.TryAdd(name, value);
+            }
+            return new UiThemePreset(key, true, kDarkText, kDarkText, colors);
         }
     }
 }

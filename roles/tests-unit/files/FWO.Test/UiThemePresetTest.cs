@@ -14,7 +14,11 @@ namespace FWO.Test
         private const string kNavBorder = "fwo-nav-border";
         private const string kTransparent = "transparent";
 
-        private static readonly List<string> kPresetKeys = ["fwo", "graphit", "petrol", "violett", "nacht", "ominous"];
+        private static readonly List<string> kPresetKeys =
+        [
+            "fwo", "graphit", "petrol", "violett", "purplelux", "nacht", "ominous",
+            "superfluous", "roseberry", "visciousgarden", "burbonberry", "contemplatedeve"
+        ];
 
         private static readonly List<string> kBaseValueKeys =
         [
@@ -24,7 +28,7 @@ namespace FWO.Test
         ];
 
         [Test]
-        public void AllListsTheSixPresets()
+        public void AllListsThePresetsInOrder()
         {
             Assert.That(UiThemePreset.All.Select(preset => preset.Key), Is.EqualTo(kPresetKeys));
         }
