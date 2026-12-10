@@ -17,7 +17,7 @@ namespace FWO.Test
         private static readonly List<string> kPresetKeys =
         [
             "fwo", "graphit", "petrol", "violett", "purplelux", "nacht", "ominous",
-            "superfluous", "roseberry", "visciousgarden", "burbonberry", "contemplatedeve"
+            "superfluous", "roseberry", "viciousgarden", "bourbonberry", "contemplatedeve"
         ];
 
         private static readonly List<string> kBaseValueKeys =

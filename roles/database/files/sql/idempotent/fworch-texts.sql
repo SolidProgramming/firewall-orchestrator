@@ -4294,10 +4294,10 @@ INSERT INTO txt VALUES ('ui_theme_superfluous',  'German', 	'Superfluous (dunkel
 INSERT INTO txt VALUES ('ui_theme_superfluous',  'English', 	'Superfluous (dark)');
 INSERT INTO txt VALUES ('ui_theme_roseberry',    'German', 	'Rose Berry (dunkel)');
 INSERT INTO txt VALUES ('ui_theme_roseberry',    'English', 	'Rose Berry (dark)');
-INSERT INTO txt VALUES ('ui_theme_visciousgarden', 'German', 	'Viscious Garden (dunkel)');
-INSERT INTO txt VALUES ('ui_theme_visciousgarden', 'English', 	'Viscious Garden (dark)');
-INSERT INTO txt VALUES ('ui_theme_burbonberry',  'German', 	'Burbon Berry (dunkel)');
-INSERT INTO txt VALUES ('ui_theme_burbonberry',  'English', 	'Burbon Berry (dark)');
+INSERT INTO txt VALUES ('ui_theme_viciousgarden', 'German', 	'Vicious Garden (dunkel)');
+INSERT INTO txt VALUES ('ui_theme_viciousgarden', 'English', 	'Vicious Garden (dark)');
+INSERT INTO txt VALUES ('ui_theme_bourbonberry', 'German', 	'Bourbon Berry (dunkel)');
+INSERT INTO txt VALUES ('ui_theme_bourbonberry', 'English', 	'Bourbon Berry (dark)');
 INSERT INTO txt VALUES ('ui_theme_contemplatedeve', 'German', 	'Contemplated Eve (dunkel)');
 INSERT INTO txt VALUES ('ui_theme_contemplatedeve', 'English', 	'Contemplated Eve (dark)');
 INSERT INTO txt VALUES ('ui_theme_brand',        'German', 	'Prim&auml;rfarbe');

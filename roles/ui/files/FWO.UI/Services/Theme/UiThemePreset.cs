@@ -206,7 +206,7 @@ namespace FWO.Ui.Services.Theme
             ["fwo-table-line"] = "#451626"
         });
 
-        private static readonly UiThemePreset kVisciousGarden = Dark("visciousgarden", new()
+        private static readonly UiThemePreset kViciousGarden = Dark("viciousgarden", new()
         {
             ["fwo-brand"] = "#59a5d8",
             ["fwo-nav"] = "#253454",
@@ -223,7 +223,7 @@ namespace FWO.Ui.Services.Theme
             ["fwo-dark"] = "#8291a8"
         });
 
-        private static readonly UiThemePreset kBurbonBerry = Dark("burbonberry", new()
+        private static readonly UiThemePreset kBourbonBerry = Dark("bourbonberry", new()
         {
             ["fwo-brand"] = "#b97e92",
             ["fwo-nav"] = "#2c0210",
@@ -258,7 +258,7 @@ namespace FWO.Ui.Services.Theme
         private static readonly ImmutableArray<UiThemePreset> kAll =
         [
             kFwo, kGraphit, kPetrol, kViolett, kPurpleLux, kNacht, kOminous,
-            kSuperfluous, kRoseBerry, kVisciousGarden, kBurbonBerry, kContemplatedEve
+            kSuperfluous, kRoseBerry, kViciousGarden, kBourbonBerry, kContemplatedEve
         ];
 
         private static readonly FrozenDictionary<UiThemeColorSlot, string> kSlotVariables = new Dictionary<UiThemeColorSlot, string>
